@@ -1,0 +1,40 @@
+modLoader="javafml"
+loaderVersion="[47,)"
+license="MIT"
+
+[[mods]]
+modId="ddworldmapintegration"
+version="1.0.0"
+displayName="DD & Xaero's World Map Integration"
+authors="wxsilv4"
+description='''
+Mostra no Xaero's World Map o tipo e o nível base da dificuldade da área atual, consultados no servidor com o Dungeon Difficulty.
+'''
+
+[[dependencies.ddworldmapintegration]]
+    modId="forge"
+    mandatory=true
+    versionRange="[47,)"
+    ordering="NONE"
+    side="BOTH"
+
+[[dependencies.ddworldmapintegration]]
+    modId="minecraft"
+    mandatory=true
+    versionRange="[1.20.1,1.21)"
+    ordering="NONE"
+    side="BOTH"
+
+[[dependencies.ddworldmapintegration]]
+    modId="dungeon_difficulty"
+    mandatory=true
+    versionRange="[3.8.0,3.9.0)"
+    ordering="AFTER"
+    side="BOTH"
+
+[[dependencies.ddworldmapintegration]]
+    modId="xaeroworldmap"
+    mandatory=false
+    versionRange="[1.0,)"
+    ordering="AFTER"
+    side="CLIENT"
