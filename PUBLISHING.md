@@ -8,7 +8,7 @@ própria). O projeto ainda não foi publicado.
 | Campo | Valor |
 |---|---|
 | Nome | DD & Xaero’s World Map Integration |
-| Nome técnico / arquivo | `ddworldmapintegration` / `ddworldmapintegration-1.0.0.jar` |
+| Nome técnico / arquivo | `ddworldmapintegration` / `dd-xaeros-worldmap-integration-1.0.0.jar` |
 | Mod ID | `ddworldmapintegration` |
 | Versão | `1.0.0` |
 | Autor | wxsilv4 |
@@ -38,7 +38,7 @@ própria). O projeto ainda não foi publicado.
 ## Instalação (texto para a página de publicação)
 
 1. Instale o Forge 47.x para Minecraft 1.20.1 (Java 17).
-2. Coloque `ddworldmapintegration-1.0.0.jar` e `Dungeon Difficulty 3.8.0+1.20.1` na pasta `mods/`
+2. Coloque `dd-xaeros-worldmap-integration-1.0.0.jar` e `Dungeon Difficulty 3.8.0+1.20.1` na pasta `mods/`
    do servidor (se houver) e de cada cliente.
 3. Nos clientes, instale também o `Xaero’s World Map 1.47.0` para Forge 1.20.1. O Xaero’s Minimap
    não é necessário.
@@ -61,7 +61,7 @@ própria). O projeto ainda não foi publicado.
 
 ## Checklist antes de publicar
 
-- [ ] `./gradlew build` sem erros e JAR em `build/libs/ddworldmapintegration-1.0.0.jar`.
+- [ ] `./gradlew build` sem erros e JAR em `build/libs/dd-xaeros-worldmap-integration-1.0.0.jar`.
 - [ ] Conferir que o JAR não contém classes de terceiros (Dungeon Difficulty, Xaero’s World Map,
       XaeroLib, Minecraft/Forge, `ddminimaphud`).
 - [ ] Validar os passos de teste em jogo acima (esta versão foi apenas compilada, não executada no

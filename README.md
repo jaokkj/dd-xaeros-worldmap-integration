@@ -37,7 +37,7 @@ Declarado em `src/main/resources/META-INF/mods.toml`:
 
 ## Instalação
 
-1. Compile o projeto (veja *Build*) e use `build/libs/ddworldmapintegration-1.0.0.jar`.
+1. Compile o projeto (veja *Build*) e use `build/libs/dd-xaeros-worldmap-integration-1.0.0.jar`.
 2. **Servidor dedicado:** coloque o JAR em `mods/` junto com o Dungeon Difficulty 3.8.0+1.20.1.
    O Xaero’s World Map não é necessário no servidor.
 3. **Clientes:** coloque o JAR em `mods/` junto com o Dungeon Difficulty 3.8.0+1.20.1 e o Xaero’s
@@ -146,7 +146,7 @@ Requisitos: JDK 17 e internet (Maven do Forge/Minecraft e Maven do Modrinth).
 gradlew.bat build
 ```
 
-- JAR gerado: `build/libs/ddworldmapintegration-1.0.0.jar`.
+- JAR gerado: `build/libs/dd-xaeros-worldmap-integration-1.0.0.jar`.
 - Dungeon Difficulty e Xaero’s World Map são baixados do Maven do Modrinth
   (`https://api.modrinth.com/maven`) **apenas como `compileOnly`**.
 - A tarefa Gradle `extractXaeroLib` extrai `META-INF/jarjar/xaerolib-forge-1.20.1-1.7.3.jar` do JAR
