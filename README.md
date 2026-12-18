@@ -1,4 +1,4 @@
-# DD & Xaero’s World Map Integration (`ddworldmapintegration`)
+# DD & Xaero’s World Map Integration
 
 Mod independente para **Minecraft 1.20.1 / Forge 47.x / Java 17** que integra o **Dungeon Difficulty**
 ao **Xaero’s World Map**: ao abrir o mapa em tela cheia, o tipo e o nível base da dificuldade da área
