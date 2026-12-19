@@ -3,6 +3,6 @@ Specification-Title: ddworldmapintegration
 Specification-Vendor: wxsilv4
 Specification-Version: 1
 Implementation-Title: ddworldmapintegration
-Implementation-Version: 1.0.0
+Implementation-Version: 1.1.1
 Implementation-Vendor: wxsilv4
 

@@ -1,41 +1,25 @@
 package com.ddworldmapintegration.client;
 
-import com.ddworldmapintegration.network.DifficultySnapshot;
 import net.minecraft.client.resources.language.I18n;
 import net.minecraft.network.chat.Component;
 
 /**
- * Estado de dificuldade no cliente. A linha já formatada fica em cache para que o renderizador
- * do World Map apenas a leia (sem consultar o servidor nem recalcular por frame).
+ * Formatação compartilhada da linha de dificuldade usada pela tooltip sob o cursor.
+ *
+ * <p>O estado do antigo indicador permanente junto ao marcador do jogador foi removido na 1.1.1;
+ * permanece apenas a construção do texto traduzido (tipo + nível).</p>
  */
 public final class ClientDifficultyState {
-    private static volatile DifficultySnapshot snapshot = null;
-    private static volatile Component line = null;
-
     private ClientDifficultyState() {
     }
 
-    public static void update(DifficultySnapshot newSnapshot) {
-        snapshot = newSnapshot;
-        line = (newSnapshot != null && newSnapshot.active()) ? buildLine(newSnapshot) : null;
-    }
-
-    public static void clear() {
-        snapshot = null;
-        line = null;
-    }
-
-    public static Component getLine() {
-        return line;
-    }
-
-    public static DifficultySnapshot getSnapshot() {
-        return snapshot;
-    }
-
-    private static Component buildLine(DifficultySnapshot s) {
-        Component typeLabel = resolveTypeLabel(s.translationKey(), s.typeName());
-        return Component.translatable("gui.ddworldmapintegration.difficulty", typeLabel, Integer.toString(s.level()));
+    /**
+     * Monta a linha traduzida no formato {@code <tipo> — nível <nível>} (ou {@code level} em
+     * inglês).
+     */
+    public static Component buildDifficultyLine(String typeName, String translationKey, int level) {
+        Component typeLabel = resolveTypeLabel(translationKey, typeName);
+        return Component.translatable("gui.ddworldmapintegration.difficulty", typeLabel, Integer.toString(level));
     }
 
     /**

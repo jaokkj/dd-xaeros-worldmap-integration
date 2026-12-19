@@ -1,9 +1,11 @@
 package com.ddworldmapintegration.client;
 
+import net.minecraft.client.Minecraft;
 import net.minecraftforge.client.event.ClientPlayerNetworkEvent;
 import net.minecraftforge.common.MinecraftForge;
 import net.minecraftforge.event.TickEvent;
 import net.minecraftforge.eventbus.api.EventPriority;
+import xaero.map.gui.GuiMap;
 
 /**
  * Registro de eventos do lado cliente. Carregado apenas quando o lado físico é o cliente.
@@ -24,9 +26,16 @@ public final class ClientSetup {
             return;
         }
         WorldMapIntegration.tryRegister();
+
+        Minecraft mc = Minecraft.getInstance();
+        if (mc.screen instanceof GuiMap) {
+            DungeonHoverController.onClientTick();
+        } else {
+            DungeonHoverController.onMapClosed();
+        }
     }
 
     private static void onLoggingOut(ClientPlayerNetworkEvent.LoggingOut event) {
-        ClientDifficultyState.clear();
+        DungeonHoverController.onDisconnect();
     }
 }
