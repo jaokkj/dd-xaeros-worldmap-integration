@@ -1,3 +1,10 @@
 {
-  "gui.ddworldmapintegration.difficulty": "%1$s — nível %2$s"
+  "gui.ddworldmapintegration.difficulty": "%1$s — nível %2$s",
+  "gui.ddworldmapintegration.config.title": "Coloração das dungeons",
+  "gui.ddworldmapintegration.config.enabled_on": "Coloração das dungeons: Ligada",
+  "gui.ddworldmapintegration.config.enabled_off": "Coloração das dungeons: Desligada",
+  "gui.ddworldmapintegration.config.opacity": "Opacidade: %s",
+  "gui.ddworldmapintegration.config.hint": "Aplicado ao salvar. Só cobre áreas confirmadas pelo servidor.",
+  "gui.ddworldmapintegration.config.save": "Salvar",
+  "gui.ddworldmapintegration.config.cancel": "Cancelar"
 }

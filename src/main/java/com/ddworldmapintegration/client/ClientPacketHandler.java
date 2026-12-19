@@ -1,5 +1,6 @@
 package com.ddworldmapintegration.client;
 
+import com.ddworldmapintegration.network.AreaSyncResponsePacket;
 import com.ddworldmapintegration.network.DifficultySnapshot;
 import com.ddworldmapintegration.network.HoverResponsePacket;
 
@@ -21,5 +22,9 @@ public final class ClientPacketHandler {
 
     public static void handleHoverResponse(HoverResponsePacket msg) {
         DungeonHoverController.onResponse(msg);
+    }
+
+    public static void handleAreaSyncResponse(AreaSyncResponsePacket msg) {
+        DungeonAreaController.onResponse(msg);
     }
 }

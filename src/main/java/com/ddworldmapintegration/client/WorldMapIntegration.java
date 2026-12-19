@@ -12,11 +12,15 @@ import xaero.map.element.MapElementRenderHandler;
  * <p>O World Map 1.47.0 não possui um sistema de "Info Display" como o do Minimap nem um pacote
  * {@code api} público. O ponto de extensão confirmado nos arquivos dessa versão é
  * {@link MapElementRenderHandler#add(xaero.map.element.render.ElementRenderer)}, utilizado pelo
- * próprio World Map para renderizar waypoints, jogadores rastreados e claims. Esta versão registra
- * apenas o renderizador auxiliar da tooltip sob o cursor; não há indicador permanente junto ao
- * marcador do jogador. A integração está presa à versão 1.47.0 e é desativada com segurança se o
- * World Map não estiver presente, se a versão for diferente ou se qualquer erro de
- * linkagem/registro ocorrer.</p>
+ * próprio World Map para renderizar waypoints, jogadores rastreados e claims. São registrados
+ * apenas:</p>
+ * <ul>
+ *   <li>{@link DungeonTooltipRenderer} (tooltip sob o cursor, ordem -10);</li>
+ *   <li>{@link DungeonAreaRenderer} (coloração alfa das áreas confirmadas, ordem -100).</li>
+ * </ul>
+ * <p>Não há indicador permanente junto ao marcador do jogador. A integração está presa à versão
+ * 1.47.0 e é desativada com segurança se o World Map não estiver presente, se a versão for
+ * diferente ou se qualquer erro de linkagem/registro ocorrer.</p>
  */
 public final class WorldMapIntegration {
     public static final String XAEROWORLDMAP_MODID = "xaeroworldmap";
@@ -30,13 +34,14 @@ public final class WorldMapIntegration {
 
     private static State state = State.NOT_TRIED;
     private static DungeonTooltipRenderer tooltipRenderer;
+    private static DungeonAreaRenderer areaRenderer;
 
     private WorldMapIntegration() {
     }
 
     /**
-     * Idempotente: tenta registrar o renderizador da tooltip até conseguir ou até decidir
-     * desativá-lo. Deve ser chamado apenas no lado cliente.
+     * Idempotente: tenta registrar os renderizadores até conseguir ou até decidir desativá-los.
+     * Deve ser chamado apenas no lado cliente.
      */
     public static void tryRegister() {
         if (state != State.NOT_TRIED) {
@@ -46,8 +51,8 @@ public final class WorldMapIntegration {
         if (!ModList.get().isLoaded(XAEROWORLDMAP_MODID)) {
             state = State.DISABLED;
             DdWorldMapIntegrationMod.LOGGER.warn(
-                    "Xaero's World Map não detectado; a tooltip de dificuldade no mapa foi desativada "
-                            + "(o mod continua ativo).");
+                    "Xaero's World Map não detectado; a tooltip e a coloração alfa de dificuldade no mapa "
+                            + "foram desativadas (o mod continua ativo).");
             return;
         }
 
@@ -58,7 +63,7 @@ public final class WorldMapIntegration {
             state = State.DISABLED;
             DdWorldMapIntegrationMod.LOGGER.warn(
                     "Xaero's World Map {} detectado, mas esta integração foi feita para a versão {}; "
-                            + "a tooltip de dificuldade no mapa foi desativada.",
+                            + "a tooltip e a coloração alfa de dificuldade no mapa foram desativadas.",
                     version, TARGET_VERSION);
             return;
         }
@@ -68,18 +73,21 @@ public final class WorldMapIntegration {
                 return; // World Map ainda carregando (ou ainda não inicializado); tenta de novo no próximo tick
             }
 
+            DungeonAreaRenderer newAreaRenderer = new DungeonAreaRenderer();
             DungeonTooltipRenderer newTooltipRenderer = new DungeonTooltipRenderer();
+            WorldMap.mapElementRenderHandler.add(newAreaRenderer);
             WorldMap.mapElementRenderHandler.add(newTooltipRenderer);
+            areaRenderer = newAreaRenderer;
             tooltipRenderer = newTooltipRenderer;
             state = State.REGISTERED;
             DdWorldMapIntegrationMod.LOGGER.info(
-                    "Renderizador de tooltip de dificuldade registrado no Xaero's World Map ({}).",
+                    "Renderizadores de tooltip e de coloração alfa de dificuldade registrados no Xaero's World Map ({}).",
                     TARGET_VERSION);
         } catch (Throwable t) {
             state = State.DISABLED;
             DdWorldMapIntegrationMod.LOGGER.warn(
-                    "Não foi possível registrar a tooltip de dificuldade no Xaero's World Map; "
-                            + "a tooltip de dificuldade no mapa foi desativada.", t);
+                    "Não foi possível registrar os renderizadores de dificuldade no Xaero's World Map; "
+                            + "a tooltip e a coloração alfa no mapa foram desativadas.", t);
         }
     }
 }

@@ -30,12 +30,15 @@ public final class ClientSetup {
         Minecraft mc = Minecraft.getInstance();
         if (mc.screen instanceof GuiMap) {
             DungeonHoverController.onClientTick();
+            DungeonAreaController.onClientTick();
         } else {
             DungeonHoverController.onMapClosed();
+            DungeonAreaController.onMapClosed();
         }
     }
 
     private static void onLoggingOut(ClientPlayerNetworkEvent.LoggingOut event) {
         DungeonHoverController.onDisconnect();
+        DungeonAreaController.onDisconnect();
     }
 }
